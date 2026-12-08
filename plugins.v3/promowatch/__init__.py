@@ -216,7 +216,9 @@ class PromoWatch(_PluginBase):
         logger.info(f"PromoWatch 查询：{site} keyword={keyword} 命中 {len(torrents)} 条")
         if not torrents:
             entry["status"] = "error"
-            return f"搜索无结果（可能限流）：{title}"
+            entry["last_error"] = "搜索无结果（可能限流）"
+            logger.warning(f"PromoWatch 搜索无结果（可能限流）：{site} {keyword}")
+            return None
 
         target = match_torrent(entry, torrents)
         if not target:

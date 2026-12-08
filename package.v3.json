@@ -3,13 +3,14 @@
     "name": "促销监控",
     "description": "按指定种子监控 PT 站点促销：仅 100% FREE / 2X FREE 时自动下载，促销结束暂停，下架自动换种。",
     "labels": "站点,工具",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "icon": "https://raw.githubusercontent.com/luyangchn/MoviePilot-Plugins/main/icons/promowatch.png",
     "author": "luyangchn",
     "level": 2,
     "system_version": ">=3.2.0,<4",
     "history": {
-      "v0.1.1": "按站点最小间隔串行请求，修复限流导致的批量搜索空结果；查询词最多 4 个词",
+      "v0.1.2": "搜索无结果不再发通知，只记日志/状态",
+      "v0.1.1": "按站点最小间隔串行请求，修复批量搜索空结果",
       "v0.1.0": "首个版本"
     }
   }
