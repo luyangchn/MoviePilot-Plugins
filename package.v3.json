@@ -1,0 +1,15 @@
+{
+  "PromoWatch": {
+    "name": "促销监控",
+    "description": "按指定种子监控 PT 站点促销：仅 100% FREE / 2X FREE 时自动下载，促销结束暂停，下架自动换种。",
+    "labels": "站点,工具",
+    "version": "0.1.0",
+    "icon": "https://raw.githubusercontent.com/luyangchn/MoviePilot-Plugins/main/icons/promowatch.png",
+    "author": "luyangchn",
+    "level": 2,
+    "system_version": ">=3.2.0,<4",
+    "history": {
+      "v0.1.0": "首个版本：指定种子 watchlist、预算轮转、三层去重、免费门、暂停/续传、下架换种。"
+    }
+  }
+}
