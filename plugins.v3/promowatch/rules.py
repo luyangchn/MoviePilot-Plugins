@@ -55,8 +55,10 @@ def film_query(title: str) -> str:
     cjk = re.search(r"[\u4e00-\u9fff][\u4e00-\u9fff0-9：:·！？\s]*", t)
     if cjk:
         return cjk.group(0).strip(" ：:·！？")
-    words = [w for w in t.split() if w.lower() not in ("the", "a", "an")]
-    return " ".join(words[:2]) or (title or "")
+    words = t.split()
+    if words and words[0].lower() in ("the", "a", "an"):
+        words = words[1:]
+    return " ".join(words[:4]) or (title or "")
 
 
 def release_key(title: str) -> str:

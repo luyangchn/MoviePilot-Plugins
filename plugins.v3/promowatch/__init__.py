@@ -15,6 +15,7 @@ import copy
 import json
 import os
 import re
+import time
 from datetime import date, datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -59,6 +60,7 @@ class PromoWatch(_PluginBase):
     _auto_replace = True
     _dry_run = False
     _budget_per_hour = 60
+    _min_interval = 10
     _watchlist_json = ""
     _downloader = ""
     _library_paths = "/mnt/nas/media/library,/mnt/nas/media/downloads"
@@ -75,6 +77,7 @@ class PromoWatch(_PluginBase):
             self._auto_replace = bool(config.get("auto_replace", True))
             self._dry_run = bool(config.get("dry_run", False))
             self._budget_per_hour = max(1, int(config.get("budget_per_hour") or 60))
+            self._min_interval = max(0, int(config.get("min_interval") or 10))
             self._downloader = str(config.get("downloader") or "")
             self._library_paths = str(
                 config.get("library_paths") or "/mnt/nas/media/library,/mnt/nas/media/downloads"
@@ -126,6 +129,7 @@ class PromoWatch(_PluginBase):
                 {"component": "VRow", "content": [
                     field("cron_minutes", "检查间隔（分钟）", type="number"),
                     field("budget_per_hour", "每站每小时预算"),
+                    field("min_interval", "站点最小间隔（秒）"),
                     field("downloader", "下载器名称（空=默认）"),
                     field("sites", "站点 domain（逗号分隔）"),
                 ]},
@@ -146,7 +150,7 @@ class PromoWatch(_PluginBase):
             ],
         }], {
             "enabled": False, "notify": True, "auto_replace": True, "dry_run": False,
-            "cron_minutes": 30, "budget_per_hour": 60, "downloader": "",
+            "cron_minutes": 30, "budget_per_hour": 60, "min_interval": 10, "downloader": "",
             "sites": "m-team.cc,ourbits.club",
             "savepath": "/mnt/nas/media/downloads/movies", "category": "movies",
             "tag": "promowatch",
@@ -166,12 +170,17 @@ class PromoWatch(_PluginBase):
         entries = sorted(watchlist, key=lambda x: x.get("last_check") or "")
         actions: List[str] = []
 
+        last_call: Dict[str, float] = {}
         for entry in entries:
             site = entry.get("site") or ""
             if not site:
                 continue
             if used.get(site, 0) >= per_site:
                 continue
+            wait = self._min_interval - (time.time() - last_call.get(site, 0))
+            if wait > 0:
+                time.sleep(wait)
+            last_call[site] = time.time()
             used[site] = used.get(site, 0) + 1
             try:
                 action = self._process(entry)

@@ -16,7 +16,7 @@ class TestQuery(unittest.TestCase):
     def test_english(self):
         self.assertEqual(
             rules.film_query("Kill Bill The Whole Bloody Affair 2004 2160p UHD Blu-ray"),
-            "Kill Bill",
+            "Kill Bill The Whole",
         )
         self.assertEqual(
             rules.film_query("The Shawshank Redemption 1994 EUR BluRay Remux"),
